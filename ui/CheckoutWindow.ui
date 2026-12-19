@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SellerOrderWindow</class>
+ <widget class="QMainWindow" name="SellerOrderWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1310</width>
+    <height>1052</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>500</width>
+    <height>300</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Quản lý đơn hàng - Người bán</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+     background-color: #f8f9fa;
+}
+QScrollArea {
+     border: none;
+     background-color: transparent;
+}
+QScrollBar:vertical {
+     border: none;
+     background: #f8f9fa;
+     width: 12px;
+     border-radius: 6px;
+}
+QScrollBar::handle:vertical {
+     background: #e83e8c;
+     border-radius: 6px;
+     min-height: 30px;
+}
+QScrollBar::handle:vertical:hover {
+     background: #d63384;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+     border: none;
+     background: none;
+     height: 0px;
+}
+QFrame {
+     background-color: white;
+     border-radius: 12px;
+     border: 1px solid #e0e0e0;
+}
+QLabel {
+     color: #2c3e50;
+}
+QLabel[heading=&quot;true&quot;] {
+     color: #e83e8c;
+     font-weight: bold;
+}
+QPushButton {
+     background-color: #e83e8c;
+     color: white;
+     border: none;
+     padding: 10px 20px;
+     border-radius: 6px;
+     font-weight: bold;
+}
+QPushButton:hover {
+     background-color: #d63384;
+}
+QPushButton#btnConfirm {
+     background-color: #28a745;
+}
+QPushButton#btnConfirm:hover {
+     background-color: #218838;
+}
+QPushButton#btnCancel {
+     background-color: #dc3545;
+}
+QPushButton#btnCancel:hover {
+     background-color: #c82333;
+}
+QTableWidget {
+     border: 1px solid #dee2e6;
+     border-radius: 6px;
+     background-color: white;
+}
+QHeaderView::section {
+     background-color: #f8f9fa;
+     color: #e83e8c;
+     padding: 8px;
+     font-weight: bold;
+     border: none;
+}
+QGroupBox {
+     font-weight: bold;
+     border: 2px solid #e83e8c;
+     border-radius: 8px;
+     margin-top: 10px;
+     padding-top: 10px;
+}
+QGroupBox::title {
+     subcontrol-origin: margin;
+     left: 10px;
+     padding: 0 5px 0 5px;
+     color: #e83e8c;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+     <horstretch>0</horstretch>
+     <verstretch>0</verstretch>
+    </sizepolicy>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QScrollArea" name="scrollArea">
+      <property name="styleSheet">
+       <string notr="true">QScrollArea { background-color: #f8f9fa; border: none; }</string>
+      </property>
+      <property name="horizontalScrollBarPolicy">
+       <enum>Qt::ScrollBarAlwaysOff</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="scrollAreaWidgetContents">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>1310</width>
+         <height>1026</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_Scroll">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>15</number>
+        </property>
+        <property name="topMargin">
+         <number>15</number>
+        </property>
+        <property name="rightMargin">
+         <number>15</number>
+        </property>
+        <property name="bottomMargin">
+         <number>15</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="frameHeader">
+          <property name="styleSheet">
+           <string notr="true">background-color: #e83e8c; border-radius: 12px;</string>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayout_Header">
+           <item>
+            <widget class="QLabel" name="labelNewOrder">
+             <property name="styleSheet">
+              <string notr="true">color: white; font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>&lt;h2&gt;🛍️ ĐƠN HÀNG MỚI!&lt;/h2&gt;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblTime">
+             <property name="styleSheet">
+              <string notr="true">color: white;</string>
+             </property>
+             <property name="text">
+              <string>&lt;h4&gt;08:45 - 11/03/2026&lt;/h4&gt;</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignRight</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="frameOrderInfo">
+          <layout class="QHBoxLayout" name="horizontalLayout_OrderInfo">
+           <item>
+            <widget class="QLabel" name="lblID">
+             <property name="text">
+              <string>&lt;h3&gt;📋 Mã đơn: #OD-20260311-001&lt;/h3&gt;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblOrderStatus">
+             <property name="styleSheet">
+              <string notr="true">color: #ffc107;</string>
+             </property>
+             <property name="text">
+              <string>&lt;h3&gt;⚪ Chờ xác nhận&lt;/h3&gt;</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupCustomer">
+          <property name="title">
+           <string>👤 Thông tin khách hàng</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_Customer">
+           <item row="0" column="0">
+            <widget class="QLabel" name="lblName">
+             <property name="text">
+              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Họ tên:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLabel" name="lblPhone">
+             <property name="text">
+              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;SĐT:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0" colspan="2">
+            <widget class="QLabel" name="lblEmail">
+             <property name="text">
+              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Email:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupAddress">
+          <property name="title">
+           <string>📍 Địa chỉ giao hàng</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_Address">
+           <item>
+            <widget class="QLabel" name="lblAddress">
+             <property name="text">
+              <string/>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupProducts">
+          <property name="title">
+           <string>🛒 Chi tiết đơn hàng</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_Products">
+           <item>
+            <widget class="QTableWidget" name="tableOrderDetails">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="MinimumExpanding">
+               <horstretch>0</horstretch>
+               <verstretch>1</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>150</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>400</height>
+              </size>
+             </property>
+             <property name="rowCount">
+              <number>3</number>
+             </property>
+             <property name="columnCount">
+              <number>5</number>
+             </property>
+             <attribute name="horizontalHeaderStretchLastSection">
+              <bool>true</bool>
+             </attribute>
+             <row/>
+             <row/>
+             <row/>
+             <column>
+              <property name="text">
+               <string>STT</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Sản phẩm</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Đơn giá</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Số lượng</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Thành tiền</string>
+              </property>
+             </column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupNote">
+          <property name="title">
+           <string>📝 Ghi chú</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_Note">
+           <item>
+            <widget class="QLabel" name="labelNote">
+             <property name="styleSheet">
+              <string notr="true">background-color: #fff3cd; padding: 10px; border-radius: 4px;</string>
+             </property>
+             <property name="text">
+              <string>Giao hàng giờ hành chính, gọi trước 30 phút khi giao</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="frameTotal">
+          <property name="styleSheet">
+           <string notr="true">background-color: #f8f9fa; border: 2px solid #e83e8c;</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_Total">
+           <item row="0" column="1">
+            <widget class="QLabel" name="labelSubtotalValue">
+             <property name="text">
+              <string>520,000 VNĐ</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignRight</set>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLabel" name="labelTotalValue">
+             <property name="styleSheet">
+              <string notr="true">color: #e83e8c;</string>
+             </property>
+             <property name="text">
+              <string>&lt;h3&gt;540,000 VNĐ&lt;/h3&gt;</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignRight</set>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="labelTotal">
+             <property name="text">
+              <string>&lt;h3&gt;Tổng cộng:&lt;/h3&gt;</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_Actions">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QPushButton" name="btnConfirm">
+            <property name="text">
+             <string>✅ Xác nhận đơn hàng</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnShipping">
+            <property name="styleSheet">
+             <string notr="true">background-color: #17a2b8;</string>
+            </property>
+            <property name="text">
+             <string>🚚 Đang giao hàng</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnComplete">
+            <property name="styleSheet">
+             <string notr="true">background-color: #28a745;</string>
+            </property>
+            <property name="text">
+             <string>🎉 Hoàn thành</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCancel">
+            <property name="text">
+             <string>❌ Hủy đơn</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_Extra">
+          <item>
+           <widget class="QPushButton" name="btnBack">
+            <property name="styleSheet">
+             <string notr="true">background-color: #6c757d;</string>
+            </property>
+            <property name="text">
+             <string>⬅️ Quay lại danh sách</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="verticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1310</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuOrders">
+    <property name="title">
+     <string>Quản lý đơn hàng</string>
+    </property>
+    <addaction name="actionNewOrders"/>
+    <addaction name="actionProcessing"/>
+    <addaction name="actionCompleted"/>
+    <addaction name="actionCancelled"/>
+   </widget>
+   <widget class="QMenu" name="menuReports">
+    <property name="title">
+     <string>Báo cáo</string>
+    </property>
+    <addaction name="actionDaily"/>
+    <addaction name="actionWeekly"/>
+    <addaction name="actionMonthly"/>
+   </widget>
+   <addaction name="menuOrders"/>
+   <addaction name="menuReports"/>
+  </widget>
+  <action name="actionNewOrders">
+   <property name="text">
+    <string>Đơn hàng mới</string>
+   </property>
+  </action>
+  <action name="actionProcessing">
+   <property name="text">
+    <string>Đang xử lý</string>
+   </property>
+  </action>
+  <action name="actionCompleted">
+   <property name="text">
+    <string>Đã hoàn thành</string>
+   </property>
+  </action>
+  <action name="actionCancelled">
+   <property name="text">
+    <string>Đã hủy</string>
+   </property>
+  </action>
+  <action name="actionDaily">
+   <property name="text">
+    <string>Báo cáo ngày</string>
+   </property>
+  </action>
+  <action name="actionWeekly">
+   <property name="text">
+    <string>Báo cáo tuần</string>
+   </property>
+  </action>
+  <action name="actionMonthly">
+   <property name="text">
+    <string>Báo cáo tháng</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Giohang</class>
+ <widget class="QMainWindow" name="Giohang">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1049</width>
+    <height>1182</height>
+   </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
+    <horstretch>0</horstretch>
+    <verstretch>0</verstretch>
+   </sizepolicy>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>0</width>
+    <height>100</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout_3">
+    <item>
+     <widget class="QScrollArea" name="scrollArea">
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="scrollAreaWidgetContents">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>1025</width>
+         <height>1107</height>
+        </rect>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayout_7">
+        <item>
+         <widget class="QFrame" name="frame_content">
+          <property name="sizeIncrement">
+           <size>
+            <width>3000</width>
+            <height>3000</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">
+background-color:#fff6fb;
+</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout">
+             <item>
+              <widget class="QPushButton" name="btnBack">
+               <property name="minimumSize">
+                <size>
+                 <width>40</width>
+                 <height>30</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>70</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton{
+    background-color: #ffffff;
+    border: 2px solid #f48fb1;
+    border-radius: 8px;
+    color: #f06292;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px 12px;
+}
+
+QPushButton:hover{
+    background-color: #fce4ec;
+}
+
+QPushButton:pressed{
+    background-color: #f8bbd0;
+}</string>
+               </property>
+               <property name="text">
+                <string>←</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="txtSearch">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>800</width>
+                 <height>16777215</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLineEdit{
+border:2px solid #f3a6cc;
+border-radius:18px;
+padding-left:10px;
+background:white;
+font-size:14px;
+}
+
+QLineEdit:focus{
+border:2px solid #c83e8a;
+}</string>
+               </property>
+               <property name="placeholderText">
+                <string>Tìm kiếm</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnBag">
+               <property name="minimumSize">
+                <size>
+                 <width>70</width>
+                 <height>30</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>100</width>
+                 <height>40</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton{
+    background-color: #ffffff;
+    border: 2px solid #f48fb1;
+    border-radius: 8px;
+    color: #f06292;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px 12px;
+}
+
+QPushButton:hover{
+    background-color: #fce4ec;
+}
+
+QPushButton:pressed{
+    background-color: #f8bbd0;
+}</string>
+               </property>
+               <property name="text">
+                <string>Giỏ hàng</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblHello">
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>25</height>
+              </size>
+             </property>
+             <property name="sizeIncrement">
+              <size>
+               <width>1200</width>
+               <height>1200</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QFrame {
+
+    background-color: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #f3d6e6;
+}
+QLabel {
+    color: #c25b8c;
+    font-size: 12pt;
+    font-weight: 600;
+}
+
+
+font-size:16px;
+font-weight:bold;
+color:#c25b8c;
+</string>
+             </property>
+             <property name="text">
+              <string>Xin chào, Admin..</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1049</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

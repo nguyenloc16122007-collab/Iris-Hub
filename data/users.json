@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "username": "customer",
+    "password": "Demo411!",
+    "role": "customer",
+    "name": "Demo customer",
+    "email": "customer@example.invalid"
+  },
+  {
+    "id": 2,
+    "username": "staff",
+    "password": "Demo411!",
+    "role": "staff",
+    "name": "Demo staff",
+    "email": "staff@example.invalid"
+  }
+]

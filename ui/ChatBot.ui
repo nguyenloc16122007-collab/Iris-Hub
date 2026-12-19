@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ChatDialogWidget</class>
+ <widget class="QWidget" name="ChatDialogWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>340</width>
+    <height>400</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>IRIS Assistant</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#ChatDialogWidget {
+    background: transparent;
+}</string>
+  </property>
+
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+
+   <!-- Dialog Header -->
+   <item>
+    <widget class="QFrame" name="headerFrame">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>50</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>50</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QFrame#headerFrame {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #ff7bbf, stop:1 #EC407A);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}</string>
+     </property>
+
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <property name="leftMargin">
+       <number>15</number>
+      </property>
+      <property name="topMargin">
+       <number>8</number>
+      </property>
+      <property name="rightMargin">
+       <number>15</number>
+      </property>
+      <property name="bottomMargin">
+       <number>8</number>
+      </property>
+
+      <!-- Icon and Title -->
+      <item>
+       <layout class="QHBoxLayout" name="titleLayout">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+
+        <item>
+         <widget class="QLabel" name="iconLabel">
+          <property name="minimumSize">
+           <size>
+            <width>30</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>30</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>💬</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QLabel {
+    background: rgba(255,255,255,0.2);
+    border-radius: 15px;
+    font-size: 16px;
+    qproperty-alignment: AlignCenter;
+}</string>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QLabel" name="titleLabel">
+          <property name="text">
+           <string>IRIS Assistant</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QLabel {
+    color: white;
+    font-weight: 700;
+    font-size: 12pt;
+}</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+
+      <!-- Status -->
+      <item>
+       <widget class="QLabel" name="statusLabel">
+        <property name="text">
+         <string>● Online</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QLabel {
+    color: rgba(255,255,255,0.9);
+    font-size: 9pt;
+}</string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Buttons -->
+      <item>
+       <layout class="QHBoxLayout" name="buttonLayout">
+        <property name="spacing">
+         <number>5</number>
+        </property>
+
+        <item>
+         <widget class="QPushButton" name="btnToggle">
+          <property name="minimumSize">
+           <size>
+            <width>30</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>30</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>🔽</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 12px;
+}
+QPushButton:hover {
+    background: rgba(255,255,255,0.3);
+}</string>
+          </property>
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QPushButton" name="btnClose">
+          <property name="minimumSize">
+           <size>
+            <width>30</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>30</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>✕</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 12px;
+}
+QPushButton:hover {
+    background: rgba(255,255,255,0.3);
+}</string>
+          </property>
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Chat Bubble Container -->
+   <item>
+    <widget class="QWidget" name="chatContainer" native="true">
+     <property name="styleSheet">
+      <string notr="true">QWidget#chatContainer {
+    background: white;
+    border: 1px solid #f3d6e6;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    border-top: none;
+}</string>
+     </property>
+
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+
+      <!-- Chat Box -->
+      <item>
+       <widget class="QTextEdit" name="chatBox">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>200</height>
+         </size>
+        </property>
+        <property name="readOnly">
+         <bool>true</bool>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QTextEdit {
+    background: #fff6fb;
+    border: none;
+    border-bottom: 1px solid #f3d6e6;
+    padding: 10px;
+    color: #2b2b2b;
+    font-size: 10pt;
+}</string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Menu -->
+      <item>
+       <widget class="QWidget" name="menuWidget" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>100</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QWidget {
+    background: white;
+}</string>
+        </property>
+
+        <layout class="QGridLayout" name="gridLayout">
+         <property name="leftMargin">
+          <number>10</number>
+         </property>
+         <property name="topMargin">
+          <number>10</number>
+         </property>
+         <property name="rightMargin">
+          <number>10</number>
+         </property>
+         <property name="bottomMargin">
+          <number>10</number>
+         </property>
+         <property name="horizontalSpacing">
+          <number>8</number>
+         </property>
+         <property name="verticalSpacing">
+          <number>8</number>
+         </property>
+
+         <item row="0" column="0">
+          <widget class="QPushButton" name="btnSkin">
+           <property name="text">
+            <string>🧴  Tư vấn da</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background: white;
+    border: 1px solid #f3d6e6;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: left;
+    color: #c25b8c;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background: #ffe3f1;
+    border: 1px solid #EC407A;
+}</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+
+         <item row="0" column="1">
+          <widget class="QPushButton" name="btnProduct">
+           <property name="text">
+            <string>🔎  Tìm sản phẩm</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background: white;
+    border: 1px solid #f3d6e6;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: left;
+    color: #c25b8c;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background: #ffe3f1;
+    border: 1px solid #EC407A;
+}</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+
+         <item row="1" column="0">
+          <widget class="QPushButton" name="btnPromo">
+           <property name="text">
+            <string>🎁  Khuyến mãi</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background: white;
+    border: 1px solid #f3d6e6;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: left;
+    color: #c25b8c;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background: #ffe3f1;
+    border: 1px solid #EC407A;
+}</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+
+         <item row="1" column="1">
+          <widget class="QPushButton" name="btnCS">
+           <property name="text">
+            <string>🛎️  CSKH / Khiếu nại</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background: white;
+    border: 1px solid #f3d6e6;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: left;
+    color: #c25b8c;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background: #ffe3f1;
+    border: 1px solid #EC407A;
+}</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <!-- Input Area -->
+      <item>
+       <widget class="QWidget" name="inputWidget" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QWidget {
+    background: white;
+    border-top: 1px solid #f3d6e6;
+}</string>
+        </property>
+
+        <layout class="QHBoxLayout" name="horizontalLayout_2">
+         <property name="leftMargin">
+          <number>10</number>
+         </property>
+         <property name="topMargin">
+          <number>10</number>
+         </property>
+         <property name="rightMargin">
+          <number>10</number>
+         </property>
+         <property name="bottomMargin">
+          <number>10</number>
+         </property>
+
+         <item>
+          <widget class="QLineEdit" name="inputLine">
+           <property name="placeholderText">
+            <string>Nhập tin nhắn...</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QLineEdit {
+    background: white;
+    border: 1px solid #f3d6e6;
+    border-radius: 12px;
+    padding: 8px 10px;
+    color: #2b2b2b;
+    font-size: 10pt;
+}
+QLineEdit:focus {
+    border: 1px solid #EC407A;
+}</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QPushButton" name="btnSend">
+           <property name="minimumSize">
+            <size>
+             <width>40</width>
+             <height>36</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>40</width>
+             <height>36</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>➤</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background: #EC407A;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 12pt;
+    font-weight: 800;
+}
+QPushButton:hover {
+    background: #D81B60;
+}
+QPushButton:disabled {
+    background: #f3d6e6;
+    color: #999;
+}</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

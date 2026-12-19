@@ -1,0 +1,817 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>OrderListWindow</class>
+ <widget class="QMainWindow" name="OrderListWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1019</width>
+    <height>980</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>800</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Danh sách đơn hàng - Người bán</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+     QMainWindow {
+         background-color: #f8f9fa;
+     }
+     QScrollArea {
+         border: none;
+         background-color: transparent;
+     }
+     QScrollBar:vertical {
+         border: none;
+         background: #f8f9fa;
+         width: 12px;
+         border-radius: 6px;
+     }
+     QScrollBar::handle:vertical {
+         background: #e83e8c;
+         border-radius: 6px;
+         min-height: 30px;
+     }
+     QScrollBar::handle:vertical:hover {
+         background: #d63384;
+     }
+     QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+         border: none;
+         background: none;
+         height: 0px;
+     }
+     QFrame {
+         background-color: white;
+         border-radius: 12px;
+         border: 1px solid #e0e0e0;
+     }
+     QLabel {
+         color: #2c3e50;
+     }
+     QPushButton {
+         background-color: #e83e8c;
+         color: white;
+         border: none;
+         padding: 8px 16px;
+         border-radius: 6px;
+         font-weight: bold;
+     }
+     QPushButton:hover {
+         background-color: #d63384;
+     }
+     QPushButton#btnSearch {
+         background-color: #6c757d;
+         min-width: 100px;
+     }
+     QPushButton#btnSearch:hover {
+         background-color: #5a6268;
+     }
+     QPushButton#btnPage {
+         background-color: transparent;
+         color: #e83e8c;
+         border: 1px solid #e83e8c;
+         min-width: 40px;
+     }
+     QPushButton#btnPage:hover {
+         background-color: #e83e8c;
+         color: white;
+     }
+     QPushButton#btnPageActive {
+         background-color: #e83e8c;
+         color: white;
+         border: 1px solid #e83e8c;
+         min-width: 40px;
+     }
+     QLineEdit {
+         padding: 10px;
+         border: 1px solid #dee2e6;
+         border-radius: 6px;
+         font-size: 14px;
+     }
+     QLineEdit:focus {
+         border: 2px solid #e83e8c;
+     }
+     QTableWidget {
+         border: 1px solid #dee2e6;
+         border-radius: 8px;
+         background-color: white;
+         gridline-color: #f0f0f0;
+         selection-background-color: #f8f9fa;
+     }
+     QTableWidget::item {
+         padding: 12px 8px;
+         border-bottom: 1px solid #f0f0f0;
+     }
+     QTableWidget::item:selected {
+         background-color: #fff0f3;
+         color: #e83e8c;
+     }
+     QHeaderView::section {
+         background-color: #f8f9fa;
+         color: #e83e8c;
+         padding: 12px 8px;
+font-weight: bold;
+         border: none;
+         border-bottom: 2px solid #e83e8c;
+     }
+     QComboBox {
+         padding: 8px;
+         border: 1px solid #dee2e6;
+         border-radius: 6px;
+         min-width: 120px;
+     }
+     QComboBox::drop-down {
+         border: none;
+     }
+     QComboBox::down-arrow {
+         image: none;
+         border-left: 5px solid transparent;
+         border-right: 5px solid transparent;
+         border-top: 5px solid #e83e8c;
+         width: 0;
+         height: 0;
+     }
+ </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+     <horstretch>0</horstretch>
+     <verstretch>0</verstretch>
+    </sizepolicy>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QFrame" name="frame_sidebar">
+        <property name="maximumSize">
+         <size>
+          <width>300</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">
+        QFrame {
+            background-color: #EC407A;
+        }
+       </string>
+        </property>
+        <layout class="QVBoxLayout" name="sidebarLayout_2">
+         <item>
+          <widget class="QLabel" name="lblLogo_2">
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">
+           color: white;
+           font-size: 22px;
+           font-weight: bold;
+          </string>
+           </property>
+           <property name="text">
+            <string>IRIS HUB</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnTrangChu">
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="font">
+            <font>
+             <family>Bahnschrift SemiBold SemiConden</family>
+             <pointsize>20</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: rgb(255, 255, 255);
+           QPushButton {
+               color: pink;
+               text-align: left;
+               padding: 10px;
+               border: none;
+           }
+           QPushButton:hover {
+               background-color: rgba(255,255,255,0.2);
+           }
+          </string>
+           </property>
+           <property name="text">
+            <string>Trang chủ</string>
+           </property>
+          </widget>
+         </item>
+         <item alignment="Qt::AlignHCenter">
+          <widget class="QPushButton" name="btnDashBoard">
+           <property name="font">
+            <font>
+             <family>Bahnschrift SemiBold SemiConden</family>
+             <pointsize>20</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">
+           QPushButton {
+               color: pink;
+               text-align: left;
+               padding: 10px;
+               border: none;
+           }
+           QPushButton:hover {
+               background-color: rgba(255,255,255,0.2);
+           }
+          </string>
+           </property>
+           <property name="text">
+            <string>Dashboard</string>
+           </property>
+          </widget>
+         </item>
+         <item alignment="Qt::AlignHCenter">
+          <widget class="QPushButton" name="btnChiTiet">
+           <property name="font">
+            <font>
+             <family>Bahnschrift SemiBold SemiConden</family>
+             <pointsize>20</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: rgb(200, 29, 134);
+
+           QPushButton {
+               color: pink;
+               text-align: left;
+               padding: 10px;
+               border: none;
+           }
+           QPushButton:hover {
+               background-color: rgba(255,255,255,0.2);
+           }
+          </string>
+           </property>
+           <property name="text">
+            <string>Chi tiết đơn hàng</string>
+           </property>
+          </widget>
+         </item>
+         <item alignment="Qt::AlignHCenter">
+          <widget class="QPushButton" name="btnKho">
+           <property name="font">
+            <font>
+             <family>Bahnschrift SemiBold SemiConden</family>
+             <pointsize>20</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">
+           QPushButton {
+               color: pink;
+               text-align: left;
+               padding: 10px;
+               border: none;
+           }
+           QPushButton:hover {
+               background-color: rgba(255,255,255,0.2);
+           }
+          </string>
+           </property>
+           <property name="text">
+            <string>Kho mỹ phẩm</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QScrollArea" name="scrollArea">
+        <property name="styleSheet">
+         <string notr="true">QScrollArea { background-color: #f8f9fa; border: none; }</string>
+        </property>
+        <property name="horizontalScrollBarPolicy">
+         <enum>Qt::ScrollBarAlwaysOff</enum>
+        </property>
+        <property name="widgetResizable">
+         <bool>true</bool>
+        </property>
+        <widget class="QWidget" name="scrollAreaWidgetContents">
+         <property name="geometry">
+          <rect>
+           <x>0</x>
+           <y>0</y>
+           <width>919</width>
+           <height>952</height>
+          </rect>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_Scroll">
+          <property name="spacing">
+           <number>20</number>
+          </property>
+          <property name="leftMargin">
+           <number>20</number>
+          </property>
+          <property name="topMargin">
+           <number>20</number>
+          </property>
+          <property name="rightMargin">
+           <number>20</number>
+          </property>
+          <property name="bottomMargin">
+           <number>20</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="frameHeader">
+            <layout class="QHBoxLayout" name="horizontalLayout_Header">
+             <item>
+              <widget class="QLabel" name="labelTitle">
+               <property name="styleSheet">
+                <string notr="true">color: #e83e8c;</string>
+               </property>
+               <property name="text">
+                <string>&lt;h1&gt;📋 Danh sách đơn hàng&lt;/h1&gt;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="labelStats">
+               <property name="text">
+                <string>&lt;b&gt;Tổng số:&lt;/b&gt; 156 đơn | &lt;b&gt;Chờ xác nhận:&lt;/b&gt; 12 | &lt;b&gt;Đang giao:&lt;/b&gt; 23</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="frameSearch">
+            <layout class="QHBoxLayout" name="horizontalLayout_Search">
+             <item>
+              <widget class="QLabel" name="labelSearchIcon">
+               <property name="styleSheet">
+                <string notr="true">font-size: 20px;</string>
+               </property>
+               <property name="text">
+                <string>🔍</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="leSearch">
+               <property name="placeholderText">
+                <string>Tìm kiếm theo mã đơn, tên khách hàng hoặc số điện thoại...</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="comboStatus">
+               <item>
+                <property name="text">
+                 <string>Tất cả trạng thái</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Chờ xác nhận</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Đã xác nhận</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Đang giao hàng</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Đã giao</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Đã hủy</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnSearch">
+               <property name="text">
+                <string>Tìm kiếm</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="frameTable">
+            <layout class="QVBoxLayout" name="verticalLayout_Table">
+             <item>
+              <widget class="QTableWidget" name="tableOrders">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="MinimumExpanding">
+                 <horstretch>0</horstretch>
+                 <verstretch>1</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>300</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>16777215</width>
+                 <height>600</height>
+                </size>
+               </property>
+               <property name="rowCount">
+                <number>6</number>
+               </property>
+               <property name="columnCount">
+                <number>7</number>
+               </property>
+               <attribute name="horizontalHeaderStretchLastSection">
+                <bool>true</bool>
+               </attribute>
+               <attribute name="verticalHeaderVisible">
+                <bool>false</bool>
+               </attribute>
+               <row/>
+               <row/>
+               <row/>
+               <row/>
+               <row/>
+               <row/>
+               <column>
+                <property name="text">
+                 <string>Mã đơn hàng</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Khách hàng</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Số điện thoại</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Ngày đặt</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Tổng tiền</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Trạng thái</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Thao tác</string>
+                </property>
+               </column>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="framePagination">
+            <layout class="QHBoxLayout" name="horizontalLayout_Pagination">
+             <item>
+              <widget class="QLabel" name="lblPageInfo">
+               <property name="styleSheet">
+                <string notr="true">font-weight: bold; color: #6c757d;</string>
+               </property>
+               <property name="text">
+                <string>Trang 1 / 10</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout_PageButtons">
+               <item>
+                <widget class="QPushButton" name="btnPrev">
+                 <property name="styleSheet">
+                  <string notr="true">background-color: #6c757d; min-width: 80px;</string>
+                 </property>
+                 <property name="text">
+                  <string>&lt; Trước</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnPage1">
+                 <property name="styleSheet">
+                  <string notr="true">background-color: #e83e8c; color: white; min-width: 40px;</string>
+                 </property>
+                 <property name="text">
+                  <string>1</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnPage2">
+                 <property name="styleSheet">
+                  <string notr="true">background-color: transparent; color: #e83e8c; border: 1px solid #e83e8c; min-width: 40px;</string>
+                 </property>
+                 <property name="text">
+                  <string>2</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnPage3">
+                 <property name="styleSheet">
+                  <string notr="true">background-color: transparent; color: #e83e8c; border: 1px solid #e83e8c; min-width: 40px;</string>
+                 </property>
+                 <property name="text">
+                  <string>3</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="labelEllipsis">
+                 <property name="styleSheet">
+                  <string notr="true">font-size: 16px; font-weight: bold; color: #6c757d; padding: 0 5px;</string>
+                 </property>
+                 <property name="text">
+                  <string>...</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnPage10">
+                 <property name="styleSheet">
+                  <string notr="true">background-color: transparent; color: #e83e8c; border: 1px solid #e83e8c; min-width: 40px;</string>
+                 </property>
+                 <property name="text">
+                  <string>10</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnNext">
+                 <property name="styleSheet">
+                  <string notr="true">background-color: #6c757d; min-width: 80px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Sau &gt;</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_2">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QComboBox" name="comboPageSize">
+               <item>
+                <property name="text">
+                 <string>10 / trang</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>20 / trang</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>50 / trang</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="frameQuickStats">
+            <layout class="QHBoxLayout" name="horizontalLayout_Stats">
+             <item>
+              <widget class="QLabel" name="lblTotal">
+               <property name="text">
+                <string>📦 Tổng đơn: &lt;b&gt;156&lt;/b&gt;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblPending">
+               <property name="text">
+                <string>⏳ Chờ xác nhận: &lt;b style='color: #ffc107;'&gt;12&lt;/b&gt;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblShipping">
+               <property name="text">
+                <string>🚚 Đang giao: &lt;b style='color: #17a2b8;'&gt;23&lt;/b&gt;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="labelCompleted">
+               <property name="text">
+                <string>✅ Đã giao: &lt;b style='color: #28a745;'&gt;98&lt;/b&gt;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblCancel">
+               <property name="text">
+                <string>❌ Đã hủy: &lt;b style='color: #dc3545;'&gt;23&lt;/b&gt;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblRevenue">
+               <property name="text">
+                <string>💰 Doanh thu: &lt;b&gt;45,680,000 VNĐ&lt;/b&gt;</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="verticalSpacer">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1019</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <addaction name="actionExport"/>
+    <addaction name="actionImport"/>
+    <addaction name="actionPrint"/>
+    <addaction name="separator"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuView">
+    <property name="title">
+     <string>Xem</string>
+    </property>
+    <addaction name="actionRefresh"/>
+    <addaction name="actionFilter"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Trợ giúp</string>
+    </property>
+    <addaction name="actionGuide"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuView"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <action name="actionExport">
+   <property name="text">
+    <string>Xuất dữ liệu</string>
+   </property>
+  </action>
+  <action name="actionImport">
+   <property name="text">
+    <string>Nhập dữ liệu</string>
+   </property>
+  </action>
+  <action name="actionPrint">
+   <property name="text">
+    <string>In danh sách</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>Thoát</string>
+   </property>
+  </action>
+  <action name="actionRefresh">
+   <property name="text">
+    <string>Làm mới</string>
+   </property>
+  </action>
+  <action name="actionFilter">
+   <property name="text">
+    <string>Bộ lọc</string>
+   </property>
+  </action>
+  <action name="actionGuide">
+   <property name="text">
+    <string>Hướng dẫn</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
